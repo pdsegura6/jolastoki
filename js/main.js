@@ -106,3 +106,38 @@ btnTiempo.addEventListener("click", function () {
     btnTiempo.setAttribute("aria-expanded", "true");
   }
 });
+
+// ---------- BLOQUE 2: FILTRO Y BUSCADOR DE ACTIVIDADES ----------
+
+const filtroEdad = document.getElementById("filtro-edad");
+const buscador = document.getElementById("buscador");
+const tarjetas = document.querySelectorAll(".tarjeta");
+const sinResultados = document.getElementById("sin-resultados");
+
+function filtrarActividades() {
+  const edadElegida = filtroEdad.value;
+  const textoBuscado = buscador.value.toLowerCase().trim();
+  let visibles = 0;
+
+  tarjetas.forEach(function (tarjeta) {
+    const edadTarjeta = tarjeta.dataset.edad; // lee data-edad
+    const titulo = tarjeta.querySelector("h3").textContent.toLowerCase();
+
+    const cumpleEdad = edadElegida === "todas" || edadElegida === edadTarjeta;
+    const cumpleTexto = titulo.includes(textoBuscado);
+
+    if (cumpleEdad && cumpleTexto) {
+      tarjeta.hidden = false;
+      visibles++;
+    } else {
+      tarjeta.hidden = true;
+    }
+  });
+
+  // Si no queda ninguna tarjeta, mostramos el aviso
+  sinResultados.hidden = visibles > 0;
+}
+
+// "change" salta al elegir otra opción, "input" con cada letra escrita
+filtroEdad.addEventListener("change", filtrarActividades);
+buscador.addEventListener("input", filtrarActividades);
