@@ -16,8 +16,8 @@ Web de una ludoteca para niños y niñas, disponible en castellano y en euskera.
 | Nombre y URL API externa | Open-Meteo (tiempo en Bilbao). `https://api.open-meteo.com/v1/forecast?latitude=43.26&longitude=-2.93&current=temperature_2m,weather_code&timezone=Europe/Madrid` |
 | Tipografía principal | Baloo 2. H1: 32px, H2: 24px, H3: 18px. |
 | Tipografía secundaria | Nunito, tamaño de párrafo 16px. |
-| Repositorio GitHub | (pendiente) |
-| Despliegue Vercel | (pendiente) |
+| Repositorio GitHub | https://github.com/pdsegura6/jolastoki |
+| Despliegue Vercel | https://jolastoki.vercel.app/ |
 
 ## Bocetos
 
