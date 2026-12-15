@@ -204,3 +204,67 @@ async function cargarTiempo() {
 }
 
 cargarTiempo();
+
+// ----------BLOQUE 4: CAMBIO DE IDIOMA Y FORMULARIO----------
+
+// 4.1 Cambio de idioma
+const btnIdioma = document.getElementById("btn-idioma");
+
+btnIdioma.addEventListener("click", function () {
+  if (idioma === "es") {
+    idioma = "eu";
+  } else {
+    idioma = "es";
+  }
+  traducirPagina();
+});
+
+function traducirPagina() {
+  const elementos = document.querySelectorAll("[data-eu]");
+
+  elementos.forEach(function (elemento) {
+    if (!elemento.dataset.es) {
+      elemento.dataset.es = elemento.textContent.trim();
+    }
+    elemento.textContent = elemento.dataset[idioma];
+  });
+
+  if (!buscador.dataset.es) {
+    buscador.dataset.es = buscador.placeholder;
+  }
+  buscador.placeholder = idioma === "es" ? buscador.dataset.es : buscador.dataset.euPlaceholder;
+
+  document.documentElement.lang = idioma;
+  btnIdioma.textContent = idioma === "es" ? "EU" : "ES";
+
+  if (datosTiempo) {
+    mostrarTiempo();
+  }
+}
+
+// 4.2 Formulario de inscripción
+const formulario = document.getElementById("formulario");
+const botonEnviar = formulario.querySelector("button[type='submit']");
+const mensajeFormulario = document.getElementById("mensaje-formulario");
+
+botonEnviar.disabled = true;
+
+formulario.addEventListener("input", function () {
+  botonEnviar.disabled = !formulario.checkValidity();
+});
+
+formulario.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const nombre = document.getElementById("nombre").value;
+
+  if (idioma === "es") {
+    mensajeFormulario.textContent = "¡Gracias! Hemos recibido la inscripción de " + nombre + ".";
+  } else {
+    mensajeFormulario.textContent = "Eskerrik asko! Izen-ematea jaso dugu: " + nombre + ".";
+  }
+  mensajeFormulario.className = "mensaje-formulario mensaje-exito";
+
+  formulario.reset();
+  botonEnviar.disabled = true;
+});
