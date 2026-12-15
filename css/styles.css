@@ -1,2 +1,628 @@
-/* Hoja de estilos de Jolastoki */
-/* Aquí irán los estilos (paso 2) */
+/* =========================================================
+   JOLASTOKI - Hoja de estilos
+   Orden: 1. Variables  2. Reset  3. Generales  4. Header
+          5. Main  6. Componentes  7. Footer  8. Modo oscuro
+          9. Media queries (escritorio)
+   ========================================================= */
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  /* Colores */
+  --color-primario: #FF5722;
+  --color-primario-oscuro: #E64A19;
+  --color-primario-claro: #FFCCBC;
+  --color-secundario: #8BC34A;
+  --color-secundario-claro: #F1F8E9;
+  --color-fondo: #FFF8E1;
+  --color-superficie: #FFFFFF;
+  --color-texto: #3E2723;
+  --color-texto-suave: #6D4C41;
+  --color-error: #C62828;
+  --color-exito: #2E7D32;
+
+  /* Tipografías */
+  --fuente-titulos: "Baloo 2", cursive;
+  --fuente-texto: "Nunito", sans-serif;
+
+  /* Espaciados */
+  --espacio-xs: 0.5rem;   /* 8px */
+  --espacio-s: 1rem;      /* 16px */
+  --espacio-m: 1.5rem;    /* 24px */
+  --espacio-l: 2rem;      /* 32px */
+
+  /* Bordes y sombras */
+  --radio: 1rem;
+  --sombra: 0 0.25rem 0.75rem rgba(62, 39, 35, 0.12);
+  --sombra-fuerte: 0 0.5rem 1.25rem rgba(62, 39, 35, 0.2);
+
+  /* Transiciones */
+  --transicion: 0.3s ease;
+
+  /* Tamaño mínimo táctil */
+  --tactil: 3rem; /* 48px */
+}
+
+/* ---------- 2. RESET ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- 3. ESTILOS GENERALES ---------- */
+html {
+  scroll-behavior: smooth;
+  font-size: 100%; /* 16px, el JS lo cambia con A+ y A- */
+}
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background: linear-gradient(180deg, var(--color-fondo) 0%, var(--color-primario-claro) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  transition: background var(--transicion), color var(--transicion);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+  margin-bottom: var(--espacio-xs);
+}
+
+h1 { font-size: 2rem; }      /* 32px */
+h2 { font-size: 1.5rem; }    /* 24px */
+h3 { font-size: 1.125rem; }  /* 18px */
+
+p {
+  margin-bottom: var(--espacio-xs);
+}
+
+a {
+  color: var(--color-primario-oscuro);
+  transition: color var(--transicion);
+}
+
+a:hover,
+a:focus {
+  color: var(--color-primario);
+}
+
+/* Contorno visible al navegar con teclado */
+:focus-visible {
+  outline: 0.1875rem solid var(--color-secundario);
+  outline-offset: 0.125rem;
+}
+
+/* ---------- 4. HEADER ---------- */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "marca"
+    "controles"
+    "nav";
+  align-items: center;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-xs) var(--espacio-s);
+  background-color: var(--color-primario-claro);
+  box-shadow: var(--sombra);
+}
+
+.marca {
+  grid-area: marca;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  text-decoration: none;
+  color: var(--color-texto);
+}
+
+.marca-logo {
+  width: var(--tactil);
+  height: var(--tactil);
+  transition: transform var(--transicion);
+}
+
+.marca:hover .marca-logo {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.marca-nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.controles {
+  grid-area: controles;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--espacio-xs);
+}
+
+/* Navegación: en móvil está oculta hasta pulsar ☰ */
+.navegacion {
+  grid-area: nav;
+}
+
+.menu {
+  display: none;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  padding-bottom: var(--espacio-xs);
+}
+
+.menu.abierto {
+  display: flex;
+}
+
+.menu-enlace {
+  display: flex;
+  align-items: center;
+  min-height: var(--tactil);
+  padding: 0 var(--espacio-s);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  text-decoration: none;
+  font-weight: 700;
+  transition: background-color var(--transicion), color var(--transicion), transform var(--transicion);
+}
+
+.menu-enlace:hover,
+.menu-enlace:focus {
+  background-color: var(--color-secundario-claro);
+  color: var(--color-texto);
+  transform: translateY(-0.125rem);
+}
+
+/* Enlace de la sección actual */
+.menu-enlace.activo {
+  background-color: var(--color-primario);
+  color: #FFFFFF;
+}
+
+/* ---------- 5. MAIN ---------- */
+.principal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* minmax evita que la tabla ensanche la columna */
+  gap: var(--espacio-s);
+  padding: var(--espacio-s);
+  max-width: 75rem;
+  margin: 0 auto;
+}
+
+.seccion {
+  background-color: var(--color-superficie);
+  border-radius: var(--radio);
+  padding: var(--espacio-m) var(--espacio-s);
+  box-shadow: var(--sombra);
+  scroll-margin-top: 8rem; /* para que la cabecera fija no tape el título */
+}
+
+/* Inicio */
+.inicio {
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-superficie) 0%, var(--color-secundario-claro) 100%);
+}
+
+.inicio-imagen {
+  margin: var(--espacio-s) auto 0;
+  /* Elemento animado: los juguetes flotan suavemente */
+  animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-0.5rem); }
+}
+
+/* Panel del tiempo */
+.tiempo {
+  background-color: var(--color-secundario-claro);
+}
+
+.tiempo-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-xs);
+}
+
+.tiempo-cabecera h2 {
+  margin-bottom: 0;
+}
+
+.tiempo-oculto {
+  display: none;
+}
+
+.tiempo-dato {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.tiempo-error {
+  color: var(--color-error);
+}
+
+/* ---------- 6. COMPONENTES ---------- */
+
+/* Botones */
+.boton,
+.boton-icono {
+  min-width: var(--tactil);
+  min-height: var(--tactil);
+  border: none;
+  border-radius: var(--radio);
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+}
+
+.boton {
+  padding: 0 var(--espacio-m);
+  background-color: var(--color-primario);
+  color: #FFFFFF;
+  box-shadow: var(--sombra);
+}
+
+.boton:hover,
+.boton:focus {
+  background-color: var(--color-primario-oscuro);
+  transform: translateY(-0.125rem);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.boton-icono {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  box-shadow: var(--sombra);
+}
+
+.boton-icono:hover,
+.boton-icono:focus {
+  background-color: var(--color-secundario-claro);
+  transform: translateY(-0.125rem);
+}
+
+.boton:active,
+.boton-icono:active {
+  transform: scale(0.95);
+}
+
+/* Botón deshabilitado (formulario no válido) */
+.boton:disabled {
+  background-color: var(--color-texto-suave);
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Filtros de actividades */
+.filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  margin-bottom: var(--espacio-s);
+}
+
+/* Campos de formulario (filtros y formulario comparten estilo) */
+input,
+select {
+  width: 100%;
+  min-height: var(--tactil);
+  padding: 0 var(--espacio-s);
+  border: 0.125rem solid var(--color-primario-claro);
+  border-radius: var(--radio);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 0.25rem var(--color-primario-claro);
+}
+
+label {
+  font-weight: 700;
+}
+
+/* Tarjetas de actividades */
+.lista-actividades {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-s);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+  padding: var(--espacio-s);
+  border-radius: var(--radio);
+  background-color: var(--color-fondo);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: var(--sombra-fuerte);
+}
+
+.tarjeta p {
+  margin-bottom: 0;
+}
+
+.tarjeta-icono {
+  font-size: 2.5rem;
+}
+
+.tarjeta-edad {
+  align-self: flex-start;
+  padding: 0.25rem var(--espacio-xs);
+  border-radius: var(--radio);
+  background-color: var(--color-secundario);
+  color: var(--color-texto);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.sin-resultados {
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-texto-suave);
+}
+
+/* Tabla de horarios */
+.tabla-contenedor {
+  overflow-x: auto; /* scroll horizontal en móviles pequeños */
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 25rem;
+}
+
+.tabla caption {
+  font-weight: 700;
+  margin-bottom: var(--espacio-xs);
+  text-align: left;
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--espacio-xs) var(--espacio-s);
+  text-align: left;
+  border-bottom: 0.0625rem solid var(--color-primario-claro);
+}
+
+.tabla th {
+  background-color: var(--color-primario);
+  color: #FFFFFF;
+}
+
+.tabla tbody tr {
+  transition: background-color var(--transicion);
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--color-secundario-claro);
+}
+
+/* Formulario */
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-s);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+/* Validación en tiempo real: solo cuando el usuario ya ha escrito */
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--color-error);
+}
+
+input:user-valid,
+select:user-valid {
+  border-color: var(--color-exito);
+}
+
+.mensaje-formulario {
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.mensaje-exito {
+  color: var(--color-exito);
+}
+
+.mensaje-error {
+  color: var(--color-error);
+}
+
+/* ---------- 7. FOOTER ---------- */
+.pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-xs);
+  margin-top: var(--espacio-s);
+  padding: var(--espacio-m) var(--espacio-s);
+  text-align: center;
+  background-color: var(--color-texto);
+  color: var(--color-fondo);
+}
+
+.pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tactil);
+  color: var(--color-primario-claro);
+}
+
+.pie a:hover,
+.pie a:focus {
+  color: #FFFFFF;
+}
+
+address {
+  font-style: normal;
+}
+
+address p {
+  margin-bottom: 0;
+}
+
+/* ---------- 8. MODO OSCURO ---------- */
+/* El JS añade la clase "oscuro" al body y cambian las variables */
+body.oscuro {
+  --color-fondo: #2B1E1A;
+  --color-superficie: #3E2C27;
+  --color-texto: #FFF3E0;
+  --color-texto-suave: #D7CCC8;
+  --color-primario-claro: #5D4037;
+  --color-secundario-claro: #33402A;
+  --color-primario-oscuro: #FFAB91;
+}
+
+body.oscuro .pie {
+  background-color: #1A120F;
+}
+
+/* ---------- 9. ESCRITORIO (a partir de 768px) ---------- */
+@media (min-width: 48em) {
+  .cabecera {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "marca nav controles";
+    padding: var(--espacio-xs) var(--espacio-l);
+  }
+
+  .controles {
+    justify-content: flex-end;
+  }
+
+  /* El menú siempre visible y en horizontal */
+  .menu,
+  .menu.abierto {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  .boton-menu {
+    display: none;
+  }
+
+  /* Rejilla general de la página */
+  .principal {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "inicio tiempo"
+      "actividades actividades"
+      "horarios inscripcion";
+    gap: var(--espacio-m);
+    padding: var(--espacio-l);
+  }
+
+  .inicio { grid-area: inicio; }
+  .tiempo { grid-area: tiempo; }
+  .actividades { grid-area: actividades; }
+  .horarios { grid-area: horarios; }
+  .inscripcion { grid-area: inscripcion; }
+
+  .seccion {
+    padding: var(--espacio-l);
+  }
+
+  .filtros {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .filtros select,
+  .filtros input {
+    width: auto;
+    flex: 1;
+  }
+
+  .lista-actividades {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .formulario {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .formulario .boton,
+  .mensaje-formulario {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Pantallas medianas: 2 columnas de tarjetas */
+@media (min-width: 48em) and (max-width: 64em) {
+  .lista-actividades {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .principal {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "inicio"
+      "tiempo"
+      "actividades"
+      "horarios"
+      "inscripcion";
+  }
+
+  .cabecera {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "marca controles"
+      "nav nav";
+  }
+
+  .controles {
+    justify-content: flex-end;
+  }
+}

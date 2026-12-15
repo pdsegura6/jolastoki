@@ -1,15 +1,234 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <!-- Codificación de caracteres para que se vean bien las tildes y la ñ -->
   <meta charset="UTF-8">
+  <!-- Para que la web se adapte a los móviles -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jolastoki - Ludoteca infantil</title>
+  <meta name="description" content="Jolastoki, ludoteca infantil en Bilbao para niños y niñas de 3 a 12 años">
+  <title>Jolastoki - Ludoteca infantil en Bilbao</title>
+  <!-- Logo en la pestaña del navegador -->
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Hoja de estilos -->
   <link rel="stylesheet" href="css/styles.css">
+  <!-- JavaScript con defer para que no bloquee la carga de la página -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Aquí irá el contenido de la web (paso 2) -->
-  <h1>Jolastoki</h1>
+
+  <!-- ========== CABECERA ========== -->
+  <header class="cabecera">
+    <a href="#inicio" class="marca">
+      <img src="assets/logo.svg" alt="Logo de Jolastoki" class="marca-logo" width="48" height="48">
+      <span class="marca-nombre">Jolastoki</span>
+    </a>
+
+    <!-- Botones de accesibilidad y vista -->
+    <div class="controles">
+      <button type="button" id="btn-letra-menos" class="boton-icono" aria-label="Reducir tamaño de letra">A-</button>
+      <button type="button" id="btn-letra-mas" class="boton-icono" aria-label="Aumentar tamaño de letra">A+</button>
+      <button type="button" id="btn-modo" class="boton-icono" aria-label="Cambiar modo claro u oscuro">🌙</button>
+      <button type="button" id="btn-idioma" class="boton-icono" aria-label="Cambiar idioma">EU</button>
+      <button type="button" id="btn-menu" class="boton-icono boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+
+    <!-- Barra de navegación -->
+    <nav class="navegacion" aria-label="Menú principal">
+      <ul id="menu" class="menu">
+        <li><a href="#inicio" class="menu-enlace activo" data-eu="Hasiera">Inicio</a></li>
+        <li><a href="#actividades" class="menu-enlace" data-eu="Jarduerak">Actividades</a></li>
+        <li><a href="#horarios" class="menu-enlace" data-eu="Ordutegia">Horarios</a></li>
+        <li><a href="#inscripcion" class="menu-enlace" data-eu="Izen-ematea">Inscripción</a></li>
+        <li><a href="#contacto" class="menu-enlace" data-eu="Harremanetarako">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========== CONTENIDO PRINCIPAL ========== -->
+  <main class="principal">
+
+    <!-- Sección de inicio -->
+    <section id="inicio" class="seccion inicio">
+      <h1 data-eu="Ongi etorri Jolastokira">Bienvenidos a Jolastoki</h1>
+      <p data-eu="Leku goxo bat, non 3 eta 12 urte bitarteko haurrek jolastu, ikasi eta lagunak egiten dituzten.">
+        Un lugar acogedor donde niños y niñas de 3 a 12 años juegan, aprenden y hacen amigos.
+      </p>
+      <img src="assets/juguetes.svg" alt="Dibujo de bloques de colores, una pelota y un osito de peluche" class="inicio-imagen" width="300" height="200">
+    </section>
+
+    <!-- Panel del tiempo (API Open-Meteo) -->
+    <aside id="tiempo" class="seccion tiempo" aria-live="polite">
+      <div class="tiempo-cabecera">
+        <h2 data-eu="Eguraldia Bilbon">El tiempo en Bilbao</h2>
+        <button type="button" id="btn-tiempo" class="boton-icono" aria-label="Mostrar u ocultar el tiempo" aria-expanded="true" aria-controls="tiempo-contenido">▲</button>
+      </div>
+      <div id="tiempo-contenido">
+        <p id="tiempo-texto" data-eu="Eguraldia kargatzen...">Cargando el tiempo...</p>
+      </div>
+    </aside>
+
+    <!-- Sección de actividades con filtro -->
+    <section id="actividades" class="seccion actividades">
+      <h2 data-eu="Gure jarduerak">Nuestras actividades</h2>
+
+      <div class="filtros">
+        <label for="filtro-edad" data-eu="Adinaren arabera iragazi">Filtrar por edad</label>
+        <select id="filtro-edad" name="filtro-edad">
+          <option value="todas" data-eu="Adin guztiak">Todas las edades</option>
+          <option value="3-5" data-eu="3-5 urte">3 a 5 años</option>
+          <option value="6-8" data-eu="6-8 urte">6 a 8 años</option>
+          <option value="9-12" data-eu="9-12 urte">9 a 12 años</option>
+        </select>
+
+        <label for="buscador" data-eu="Jarduera bilatu">Buscar actividad</label>
+        <input type="search" id="buscador" name="buscador" placeholder="Ej: pintura" data-eu-placeholder="Adib: margoketa">
+      </div>
+
+      <div id="lista-actividades" class="lista-actividades">
+        <article class="tarjeta" data-edad="3-5">
+          <span class="tarjeta-icono" aria-hidden="true">📖</span>
+          <h3 data-eu="Ipuin kontaketa">Cuentacuentos</h3>
+          <p data-eu="Ipuinak entzun eta kontatzen ditugu elkarrekin.">Escuchamos y contamos cuentos juntos.</p>
+          <p class="tarjeta-edad" data-eu="Adina: 3-5 urte">Edad: 3 a 5 años</p>
+        </article>
+        <article class="tarjeta" data-edad="3-5">
+          <span class="tarjeta-icono" aria-hidden="true">🎨</span>
+          <h3 data-eu="Margoketa">Pintura</h3>
+          <p data-eu="Eskuekin, pintzelekin eta belakiekin margotzen dugu.">Pintamos con las manos, pinceles y esponjas.</p>
+          <p class="tarjeta-edad" data-eu="Adina: 3-5 urte">Edad: 3 a 5 años</p>
+        </article>
+        <article class="tarjeta" data-edad="6-8">
+          <span class="tarjeta-icono" aria-hidden="true">✂️</span>
+          <h3 data-eu="Eskulanak">Manualidades</h3>
+          <p data-eu="Material birziklatuekin jostailuak sortzen ditugu.">Creamos juguetes con materiales reciclados.</p>
+          <p class="tarjeta-edad" data-eu="Adina: 6-8 urte">Edad: 6 a 8 años</p>
+        </article>
+        <article class="tarjeta" data-edad="6-8">
+          <span class="tarjeta-icono" aria-hidden="true">🎲</span>
+          <h3 data-eu="Mahai-jokoak">Juegos de mesa</h3>
+          <p data-eu="Taldean jolasten ikasten dugu.">Aprendemos a jugar en equipo.</p>
+          <p class="tarjeta-edad" data-eu="Adina: 6-8 urte">Edad: 6 a 8 años</p>
+        </article>
+        <article class="tarjeta" data-edad="9-12">
+          <span class="tarjeta-icono" aria-hidden="true">🤖</span>
+          <h3 data-eu="Robotika">Robótica</h3>
+          <p data-eu="Robot txikiak muntatu eta programatzen ditugu.">Montamos y programamos pequeños robots.</p>
+          <p class="tarjeta-edad" data-eu="Adina: 9-12 urte">Edad: 9 a 12 años</p>
+        </article>
+        <article class="tarjeta" data-edad="9-12">
+          <span class="tarjeta-icono" aria-hidden="true">🎭</span>
+          <h3 data-eu="Antzerkia">Teatro</h3>
+          <p data-eu="Antzezlan txikiak prestatzen ditugu.">Preparamos pequeñas obras de teatro.</p>
+          <p class="tarjeta-edad" data-eu="Adina: 9-12 urte">Edad: 9 a 12 años</p>
+        </article>
+      </div>
+
+      <p id="sin-resultados" class="sin-resultados" hidden data-eu="Ez da jarduerarik aurkitu.">No se han encontrado actividades.</p>
+    </section>
+
+    <!-- Sección de horarios con tabla -->
+    <section id="horarios" class="seccion horarios">
+      <h2 data-eu="Ordutegia">Horarios</h2>
+      <div class="tabla-contenedor">
+        <table class="tabla">
+          <caption data-eu="Asteko ordutegia">Horario semanal</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-eu="Eguna">Día</th>
+              <th scope="col" data-eu="Ordua">Hora</th>
+              <th scope="col" data-eu="Jarduera">Actividad</th>
+              <th scope="col" data-eu="Adina">Edad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-eu="Astelehena">Lunes</td>
+              <td>17:00 - 18:00</td>
+              <td data-eu="Ipuin kontaketa">Cuentacuentos</td>
+              <td>3-5</td>
+            </tr>
+            <tr>
+              <td data-eu="Asteartea">Martes</td>
+              <td>17:00 - 18:30</td>
+              <td data-eu="Eskulanak">Manualidades</td>
+              <td>6-8</td>
+            </tr>
+            <tr>
+              <td data-eu="Asteazkena">Miércoles</td>
+              <td>17:00 - 18:30</td>
+              <td data-eu="Robotika">Robótica</td>
+              <td>9-12</td>
+            </tr>
+            <tr>
+              <td data-eu="Osteguna">Jueves</td>
+              <td>17:00 - 18:00</td>
+              <td data-eu="Margoketa">Pintura</td>
+              <td>3-5</td>
+            </tr>
+            <tr>
+              <td data-eu="Ostirala">Viernes</td>
+              <td>17:00 - 19:00</td>
+              <td data-eu="Mahai-jokoak eta antzerkia">Juegos de mesa y teatro</td>
+              <td>6-12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sección de inscripción con formulario -->
+    <section id="inscripcion" class="seccion inscripcion">
+      <h2 data-eu="Eman izena">Apúntate</h2>
+      <form id="formulario" class="formulario">
+        <div class="campo">
+          <label for="nombre" data-eu="Haurraren izena">Nombre del niño o niña</label>
+          <input type="text" id="nombre" name="nombre" required minlength="2">
+        </div>
+
+        <div class="campo">
+          <label for="edad" data-eu="Adina">Edad</label>
+          <input type="number" id="edad" name="edad" required min="3" max="12">
+        </div>
+
+        <div class="campo">
+          <label for="actividad" data-eu="Jarduera">Actividad</label>
+          <select id="actividad" name="actividad" required>
+            <option value="" data-eu="Aukeratu jarduera bat">Elige una actividad</option>
+            <option value="cuentacuentos" data-eu="Ipuin kontaketa">Cuentacuentos</option>
+            <option value="pintura" data-eu="Margoketa">Pintura</option>
+            <option value="manualidades" data-eu="Eskulanak">Manualidades</option>
+            <option value="juegos" data-eu="Mahai-jokoak">Juegos de mesa</option>
+            <option value="robotica" data-eu="Robotika">Robótica</option>
+            <option value="teatro" data-eu="Antzerkia">Teatro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="email" data-eu="Familiaren posta elektronikoa">Email de la familia</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <button type="submit" class="boton" data-eu="Izena eman">Enviar inscripción</button>
+        <p id="mensaje-formulario" class="mensaje-formulario" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer id="contacto" class="pie">
+    <h2 data-eu="Harremanetarako">Contacto</h2>
+    <address>
+      <p data-eu="Adibide kalea 1, Bilbo">Calle Ejemplo 1, Bilbao</p>
+      <p><a href="tel:+34944000000">944 000 000</a></p>
+      <p><a href="mailto:hola@jolastoki.eus">hola@jolastoki.eus</a></p>
+    </address>
+    <p data-eu="© 2026 Jolastoki. Eskubide guztiak erreserbatuta.">© 2026 Jolastoki. Todos los derechos reservados.</p>
+  </footer>
+
 </body>
 </html>
