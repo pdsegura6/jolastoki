@@ -460,6 +460,18 @@ label {
   box-shadow: var(--sombra);
 }
 
+.horarios-info{
+  margin-top: var(--espacio-m);
+  padding: var(--espacio-s);
+  border-radius: var(--radio);
+background-color: var(--color-secundario-claro);
+}
+
+.horarios-info ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
 /* Formulario */
 .formulario {
   display: grid;
