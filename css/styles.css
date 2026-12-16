@@ -390,6 +390,10 @@ label {
   box-shadow: var(--sombra-fuerte);
 }
 
+.tarjeta[hidden] {
+  display: none;
+}
+
 .tarjeta p {
   margin-bottom: 0;
 }
