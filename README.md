@@ -53,6 +53,17 @@ La web tiene una sola página con cinco secciones: Inicio, Actividades, Horarios
 **Vista móvil (Chrome DevTools, 400 × 824)**
 ![Captura en móvil](assets/capturas/movil.png)
 
+### Funciones interactivas
+
+**Filtro por edad (6 a 8 años) y modo oscuro**
+![Filtro por edad y modo oscuro](assets/capturas/filtro_y_modo_oscuro.png)
+
+**Cambio de idioma a euskera**
+![Web en euskera](assets/capturas/euskera.png)
+
+**Validación del formulario: email incorrecto en rojo y botón de enviar desactivado**
+![Formulario con error](assets/capturas/formulario.png)
+
 ### Validación W3C
 
 **HTML:** sin errores ni advertencias.

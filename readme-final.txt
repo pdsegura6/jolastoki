@@ -1,9 +1,3 @@
-INSTRUCCIONES
-En README.md borra desde la línea 30 ("## Funcionamiento") hasta el final (línea 36)
-y pega en su lugar todo lo que hay debajo de la línea de guiones.
-Las partes entre [corchetes] son para que las cambies con tus palabras y borres los corchetes.
-------------------------------------------------------------
-
 ## Funcionamiento
 
 La web tiene una sola página con cinco secciones: Inicio, Actividades, Horarios, Inscripción y Contacto.
@@ -48,7 +42,7 @@ La web tiene una sola página con cinco secciones: Inicio, Actividades, Horarios
 
 ## Créditos de las imágenes
 
-- Fotos de niños jugando y de juguetes: bancos de imágenes gratuitos (Pexels / Unsplash). [Si encuentras el autor, ponlo aquí.]
+- Fotos de niños jugando y de juguetes: bancos de imágenes gratuitos (Pexels / Unsplash). Auteore:hello@omycotton.com y Pavel Danilyu.
 - Logo del panda e ilustración de juguetes: dibujos SVG hechos para este proyecto.
 
 ## Declaración Transparente de IA
@@ -66,8 +60,7 @@ En esta práctica he usado Claude (Anthropic) como asistente. Explico qué hice 
 **Qué hizo la IA:**
 - Hizo los bocetos de móvil y escritorio.
 - Generó la mayor parte del código HTML, CSS y JavaScript (bloques 1 a 3) a partir de mis indicaciones.
-- Me explicó paso a paso el código, Git, GitHub y Vercel, porque no pude asistir a las clases de este módulo.
 - Me ayudó a encontrar y corregir errores (el filtro de actividades, nombres de clases mal escritos).
 - Redujo el tamaño de las fotos.
 
-**Qué he aprendido:** [escribe 2 o 3 frases tuyas, por ejemplo qué te ha costado más y qué entiendes ahora que antes no].
+**Qué he aprendido:** .
