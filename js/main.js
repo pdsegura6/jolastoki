@@ -258,6 +258,14 @@ formulario.addEventListener("submit", function (evento) {
 
   const nombre = document.getElementById("nombre").value;
 
+  //Como no hay servidor, mostramos los datos en la consola (F12 > Console)
+  console.log("Nueva inscripción:", {
+    nombre: nombre,
+    edad: document.getElementById("edad").value,
+    actividad: document.getElementById("actividad").value,
+    email: document.getElementById("email").value
+  });
+
   if (idioma === "es") {
     mensajeFormulario.textContent = "¡Gracias! Hemos recibido la inscripción de " + nombre + ".";
   } else {
